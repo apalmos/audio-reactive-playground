@@ -1,88 +1,57 @@
 # Audio Reactive Playground
 
-A Python-based audio visualization tool that generates artful, decentralized, and evolving geometry that reacts to your music.
+A modular, minimalist audio-reactive video generator with a warm editorial aesthetic. Feed it an audio file and pick a visual `--mode` to render crisp, anti-aliased visuals synced to your track's rhythm, spectrum, transients, and macro energy arc.
 
-## Features
+## Visual Modes (`src/audio_reactive_playground/modes/`)
 
-*   **Audio Reactive**: Reacts to bass, mid, and high frequencies with specific visual triggers.
-*   **Scene Evolution**: Visuals change every 8 seconds, ensuring a dynamic experience that never gets boring.
-*   **Minimalist & Slick**: Shapes are curated to avoid clutter. A smart "Slot System" ensures meaningful layering (Background + Hero + Texture) without visual chaos.
-*   **Artful Modules**: includes `WaveTerrain` (Joy Division style), `GodRays` (Volumetric Light), `RippleSystem` (Rain), `SuperShape` (Organic), and more.
-*   **Post-Processing**: Includes Glitch effects, Kaleidoscope mirroring, and video feedback trails.
+List all installed modes anytime with `uv run arp --list-modes`:
+
+- **`geometric`** *(default)*: A continuous, non-repeating 3D mathematical journey. A unified `(U × V)` parametric manifold smoothly morphs between **Wave Horizon**, **Harmonic Torus**, **Geodesic Shell**, **Hyperbolic Fold**, and **Helical Ribbon** inside an infinite parallax coordinate field. Supports `--zoom` (macro close-up into the geometry without changing the background) and `--jazz` (seeded ghost echoes, multi-plane gyroscopic rings, constellation tethers, 3D Lissajous filaments, and translucent facets).
+
+> Adding a new visual style is as simple as creating a new `VisualMode` subclass inside `src/audio_reactive_playground/modes/` and registering it in `MODE_REGISTRY`.
+
+## Warm Editorial Palettes
+
+- `charcoal` *(default)*: Warm charcoal canvas, bone hairlines, terracotta accents.
+- `paper`: Archival off-white paper canvas, charcoal ink, burnt sienna accents.
+- `amber`: Deep espresso canvas, warm ivory hairlines, ochre gold accents.
 
 ## Installation
 
-This project uses `uv` for dependency management.
-
-1.  **Clone the repository**:
-    ```bash
-    git clone <repo-url>
-    cd audio-reactive-playground
-    ```
-
-2.  **Install dependencies**:
-    ```bash
-    uv sync
-    ```
+```bash
+uv sync
+```
 
 ## Usage
 
-Run the visualizer on your audio files using the `main.py` script.
-
-### Basic Run
 ```bash
-uv run src/audio_reactive_playground/main.py --audio "path/to/your/song.wav"
+uv run arp --mode geometric --audio "path/to/track.wav" --output "visuals.mp4"
 ```
 
-### Advanced Configuration
+### Options
+- `--mode <name>`: Visual style mode (default: `geometric`). Run `--list-modes` to see all available modes.
+- `--audio <path>`: Input audio file (`.wav`, `.mp3`, `.flac`, etc.). Generates a minimal pulse track if omitted.
+- `--output <path>`: Output MP4 path (default: `output.mp4`).
+- `--start <sec>` / `--end <sec>`: Trim window in seconds (defaults to full track).
+- `--theme <charcoal|paper|amber>`: Editorial color palette (default: `charcoal`).
+- `--aspect <9:16|16:9|1:1>`: Output aspect ratio (default: `9:16`).
+- `--fps <int>`: Frame rate (default: `30`).
+- `--zoom <float>`: Zoom into the foreground visual while keeping the background unchanged (default: `1.0`).
+- `--jazz <0.0-1.0>`: Creative flare intensity from `0.0` (minimal) to `1.0` (expressive) (default: `0.0`).
+- `--seed <int>`: Optional seed to reproduce a specific render (randomizes every run by default).
+- `--no-hud`: Pure visual only, hiding the architectural frame and telemetry.
+- `--quality <high|draft>`: `high` = 2× supersampled anti-aliasing (default); `draft` = 1× fast preview.
 
-You can tune the visuals using various command-line arguments:
-
-*   `--start <seconds>`: Start processing audio from this timestamp.
-*   `--end <seconds>`: Stop processing at this timestamp.
-*   `--kick_threshold <0.0-1.0>`: Sensitivity of the bass reaction. Higher (e.g., 0.7-0.9) means only strong kicks trigger effects. Lower (0.4) captures more bass.
-*   `--speed <float>`: Global speed multiplier. Default is 0.3 (Slower/Chill).
-*   `--complexity <float>`: Multiplier for visual density. Default is 0.3 (Minimal).
-*   `--bars <int>`: Number of musical bars (4 beats) between visual scene swaps. Default is 8.
-
-### Comprehensive Example
-Here is a command that uses **every possible customization option** available:
-
+### Example
 ```bash
-uv run src/audio_reactive_playground/main.py \
-    --audio "my_track.mp3" \
-    --start 60.0 \
-    --end 90.0 \
-    --output "final_render.mp4" \
-    --kick_threshold 0.8 \
-    --speed 0.5 \
-    --complexity 0.4 \
-    --bars 16
+uv run arp \
+  --mode geometric \
+  --audio "test/input/Palmos - inotrope.wav" \
+  --start 245 \
+  --end 260 \
+  --theme charcoal \
+  --aspect 9:16 \
+  --zoom 2.2 \
+  --jazz 0.8 \
+  --output "test/output/inotrope_geometric.mp4"
 ```
-
-## Visual Modules
-
-The `SceneController` randomly selects a composition of **1-3** modules to keep it clean:
-
-**Atmosphere & Backgrounds**:
-*   **WaveTerrain**: Rolling landscape lines (Joy Division style) with random zoom.
-*   **GodRays**: Subtle volumetric light beams rotating in the background.
-*   **RippleSystem**: Minimalist rain-like ripples.
-*   **ScanLines**: Retro CRT monitor overlay.
-*   **ParticleDust**: Floating ambient dust.
-*   **TunnelEffect**: Infinite 3D wireframe tunnel.
-
-**Hero Geometry**:
-*   **SuperShape**: Organic, morphing math-based blobs.
-*   **LissajousCurve**: Complex parametric curves.
-*   **PlatonicSolids**: Rotating 3D shapes (Icosahedron, Cube).
-*   **DNAStrand**: Twisting double helix.
-*   **PolyrhythmShapes**: Orbiting geometric shapes.
-*   **Strange Attractor**: Chaos theory particle clouds.
-
-**Texture & Patterns**:
-*   **FlowField**: Particle systems driven by noise.
-*   **HexGrid**: Pulsing honeycomb interface.
-*   **TruchetTiles**: Retro geometric tiling patterns.
-*   **MoirePattern**: Trippy interference patterns.
-*   **DifferentialLine**: Organic coral growth simulation.

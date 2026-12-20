@@ -1,31 +1,19 @@
 #!/bin/bash
-# Run from repository root
-# Usage: ./test/run_test.sh
+# Run from repository root: ./test/run_test.sh
+set -e
 
-# Ensure .venv is active or use the python path directly
-PYTHON_CMD="./.venv/bin/python"
+INPUT_FILE="test/input/Palmos - inotrope.wav"
+OUTPUT_FILE="test/output/inotrope_geometric.mp4"
 
-if [ ! -f "$PYTHON_CMD" ]; then
-    echo "Virtual environment python not found at $PYTHON_CMD"
-    exit 1
-fi
-
-INPUT_FILE="test/input/Palmos - inotrope.wav" # replace with your audio file
-OUTPUT_FILE="test/output/inotrope_visuals.mp4" # replace with your output file
-
-# Visual Settings
-BARS=4 # Change this to 4, 16, 32 etc. to change how often the scene evolves
-KICK_THRESHOLD=0.9
-COMPLEXITY=0.5
-
-echo "Rendering 10s clip from $INPUT_FILE..."
-$PYTHON_CMD -m audio_reactive_playground.main \
+uv run arp \
+    --mode geometric \
     --audio "$INPUT_FILE" \
-    --start 257 \
-    --end 287 \
-    --output "$OUTPUT_FILE" \
-    --kick_threshold $KICK_THRESHOLD \
-    --complexity $COMPLEXITY \
-    --bars $BARS
+    --start 245 \
+    --end 260 \
+    --theme charcoal \
+    --aspect 9:16 \
+    --zoom 2.2 \
+    --jazz 0.8 \
+    --output "$OUTPUT_FILE"
 
-echo "Done! Output at $OUTPUT_FILE"
+echo "Done! Output saved to $OUTPUT_FILE"
