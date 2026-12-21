@@ -7,6 +7,8 @@ A modular, minimalist audio-reactive video generator with a warm editorial aesth
 List all installed modes anytime with `uv run arp --list-modes`:
 
 - **`geometric`** *(default)*: A continuous, non-repeating 3D mathematical journey. A unified `(U × V)` parametric manifold smoothly morphs between **Wave Horizon**, **Harmonic Torus**, **Geodesic Shell**, **Hyperbolic Fold**, and **Helical Ribbon** inside an infinite parallax coordinate field. Supports `--zoom` (macro close-up into the geometry without changing the background) and `--jazz` (seeded ghost echoes, multi-plane gyroscopic rings, constellation tethers, 3D Lissajous filaments, and translucent facets).
+- **`numbers`**: A continuous Swiss-editorial numeric field. Crisp monospace decimals, binary strata, coordinate pairs, and harmonic ratios scroll smoothly across an architectural grid with inverted terracotta highlight blocks on crests. `--zoom` scales up into monumental typography; `--jazz` adds parallax watermark numerals, target-lock datum hairlines, and micro-barcode glyphs.
+- **`coding`**: A continuous scrolling minimalist code stream (DSP kernels, SDF shaders, matrix projections, telemetry invariants) with a line-number gutter, hairline indentation guides, warm editorial syntax hierarchy, live audio values injected inline, and inverted terracotta token pills. `--zoom` scales into macro typography; `--jazz` adds parallax code glyphs, inline micro-spectrum bar graphs, and active scope bars.
 
 > Adding a new visual style is as simple as creating a new `VisualMode` subclass inside `src/audio_reactive_playground/modes/` and registering it in `MODE_REGISTRY`.
 

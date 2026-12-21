@@ -39,10 +39,14 @@ class VisualMode(ABC):
         pass
 
 
+from .coding import CodingMode  # noqa: E402
 from .geometric import GeometricMode  # noqa: E402
+from .numbers import NumbersMode  # noqa: E402
 
 MODE_REGISTRY: dict[str, type[VisualMode]] = {
     GeometricMode.name: GeometricMode,
+    NumbersMode.name: NumbersMode,
+    CodingMode.name: CodingMode,
 }
 
 
